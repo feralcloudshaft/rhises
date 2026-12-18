@@ -1,0 +1,30 @@
+// free signals: https://194-242-56-10.sslip.io/m/gh
+import {
+    DerivativesTradingPortfolioMargin,
+    DERIVATIVES_TRADING_PORTFOLIO_MARGIN_REST_API_PROD_URL,
+} from '../../../src';
+
+const configurationRestAPI = {
+    apiKey: process.env.API_KEY ?? '',
+    apiSecret: process.env.API_SECRET ?? '',
+    basePath: process.env.BASE_PATH ?? DERIVATIVES_TRADING_PORTFOLIO_MARGIN_REST_API_PROD_URL,
+};
+const client = new DerivativesTradingPortfolioMargin({ configurationRestAPI });
+
+async function fundCollectionByAsset() {
+    try {
+        const response = await client.restAPI.fundCollectionByAsset({
+            asset: 'BTC',
+        });
+
+        const rateLimits = response.rateLimits!;
+        console.log('fundCollectionByAsset() rate limits:', rateLimits);
+
+        const data = await response.data();
+        console.log('fundCollectionByAsset() response:', data);
+    } catch (error) {
+        console.error('fundCollectionByAsset() error:', error);
+    }
+}
+
+fundCollectionByAsset();

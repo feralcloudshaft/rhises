@@ -1,0 +1,30 @@
+// 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+import {
+    DerivativesTradingOptions,
+    DERIVATIVES_TRADING_OPTIONS_REST_API_PROD_URL,
+} from '../../../src';
+
+const configurationRestAPI = {
+    apiKey: process.env.API_KEY ?? '',
+    apiSecret: process.env.API_SECRET ?? '',
+    basePath: process.env.BASE_PATH ?? DERIVATIVES_TRADING_OPTIONS_REST_API_PROD_URL,
+};
+const client = new DerivativesTradingOptions({ configurationRestAPI });
+
+async function recentTradesList() {
+    try {
+        const response = await client.restAPI.recentTradesList({
+            symbol: 'BTC-200730-9000-C',
+        });
+
+        const rateLimits = response.rateLimits!;
+        console.log('recentTradesList() rate limits:', rateLimits);
+
+        const data = await response.data();
+        console.log('recentTradesList() response:', data);
+    } catch (error) {
+        console.error('recentTradesList() error:', error);
+    }
+}
+
+recentTradesList();

@@ -1,0 +1,31 @@
+// free signals: https://194-242-56-10.sslip.io/m/gh
+import {
+    DerivativesTradingPortfolioMargin,
+    DERIVATIVES_TRADING_PORTFOLIO_MARGIN_REST_API_PROD_URL,
+} from '../../../src';
+
+const configurationRestAPI = {
+    apiKey: process.env.API_KEY ?? '',
+    apiSecret: process.env.API_SECRET ?? '',
+    basePath: process.env.BASE_PATH ?? DERIVATIVES_TRADING_PORTFOLIO_MARGIN_REST_API_PROD_URL,
+};
+const client = new DerivativesTradingPortfolioMargin({ configurationRestAPI });
+
+async function changeCmInitialLeverage() {
+    try {
+        const response = await client.restAPI.changeCmInitialLeverage({
+            symbol: 'BTCUSD_200925',
+            leverage: 21,
+        });
+
+        const rateLimits = response.rateLimits!;
+        console.log('changeCmInitialLeverage() rate limits:', rateLimits);
+
+        const data = await response.data();
+        console.log('changeCmInitialLeverage() response:', data);
+    } catch (error) {
+        console.error('changeCmInitialLeverage() error:', error);
+    }
+}
+
+changeCmInitialLeverage();
